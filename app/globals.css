@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f0b0c;
+  --color-wine: #4a0e17;
+  --color-satin: #8e1b24;
+  --color-blush: #f2e4df;
+  --color-ivory: #faf6f1;
+  --color-champagne: #d9c3a5;
+  --color-mute: #6f6562;
+
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Escala de letra. Es la única: no usar tamaños sueltos (text-[13px], text-sm…).
+   * label   14  etiquetas, pies de foto, legales, navegación
+   * body    17  párrafos, formularios, botones
+   * lead    22  párrafos destacados, precios
+   * title   28  títulos de tarjeta
+   * heading 34–52  títulos de sección
+   * mega    44–88  títulos de panel
+   * display 56–144  titulares en serif
+   */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.5;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.3;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.12;
+  --text-heading: clamp(2.125rem, 3.6vw, 3.25rem);
+  --text-heading--line-height: 1.05;
+  --text-mega: clamp(2.75rem, 6vw, 5.5rem);
+  --text-mega--line-height: 0.95;
+  --text-display: clamp(3.5rem, 9.5vw, 9rem);
+  --text-display--line-height: 0.92;
+}
+
+/* Pantallas con ancho y alto suficientes para fijar paneles a pantalla completa */
+@custom-variant tall {
+  @media (min-width: 48rem) and (min-height: 42rem) {
+    @slot;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-satin);
+  color: var(--color-ivory);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
